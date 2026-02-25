@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { SENS_VALUES, DPI_VALUES, calcEdpi, formatSens, getPageUrl, getHubUrl } from '../../lib/data';
+
+const dpi = 400;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: '400 DPI' },
+];
+---
+
+<Base
+  title="CS2 eDPI Calculator 400 DPI – Sensitivity to eDPI Chart"
+  description="Calculate your CS2 eDPI at 400 DPI. Full sensitivity chart from 0.40 to 3.00 with eDPI values, classifications, and direct links to every setting."
+  breadcrumbs={breadcrumbs}
+>
+  <h1>CS2 eDPI Calculator – 400 DPI</h1>
+  <p>Calculate your eDPI at 400 DPI using the calculator below. Browse the full sensitivity chart to find your exact setting and see how it compares to professional players.</p>
+
+  <Calculator defaultSens={2.0} defaultDpi={400} />
+
+  <h2>400 DPI Sensitivity Chart</h2>
+  <p>Every sensitivity from 0.40 to 3.00 at 400 DPI with the resulting eDPI and classification:</p>
+
+  <div class="sens-grid">
+    {SENS_VALUES.map(s => (
+      <a href={getPageUrl(dpi, s)}>
+        {formatSens(s)} sens → {calcEdpi(s, dpi)}
+      </a>
+    ))}
+  </div>
+
+  <h2>Why Players Choose 400 DPI</h2>
+  <p>400 DPI has a long history in competitive Counter-Strike. It was the standard DPI for optical mice during the early days of CS 1.6 and CSS, and many veteran players carried this setting forward through every iteration of the game. Even today, a significant portion of professional CS2 players continue to use 400 DPI out of habit, preference, or the belief that lower DPI provides a purer sensor signal.</p>
+  <p>At 400 DPI, the mouse sensor reports fewer data points per inch of movement compared to higher DPI settings. Some players feel this creates a more deliberate and controlled feel, though modern sensors perform well at any DPI. The practical effect is that in-game sensitivity values at 400 DPI are roughly double what they would be at 800 DPI for the same eDPI.</p>
+  <p>The main consideration with 400 DPI is Windows cursor speed. Many players find 400 DPI too slow for desktop navigation, web browsing, and other non-gaming tasks. This leads some to switch their DPI between gaming and regular use, or to increase their Windows pointer speed to compensate. If this annoys you, <a href="/800-dpi/">800 DPI</a> achieves the same eDPI with half the sensitivity value and a more comfortable desktop experience.</p>
+
+  <h3>Typical 400 DPI Sensitivities</h3>
+  <p>At 400 DPI, competitive sensitivities range from about 1.50 to 2.80. The sweet spot for most players is between <a href={getPageUrl(400, 1.80)}>1.80 (720 eDPI)</a> and <a href={getPageUrl(400, 2.50)}>2.50 (1000 eDPI)</a>. Classic settings like <a href={getPageUrl(400, 2.0)}>2.00 sensitivity (800 eDPI)</a> remain extremely popular, as does <a href={getPageUrl(400, 2.20)}>2.20 (880 eDPI)</a>.</p>
+
+  <h2>eDPI Ranges at 400 DPI</h2>
+  <p>At 400 DPI, reaching even a medium eDPI requires higher sensitivity values. Sensitivities below 1.50 produce eDPI under 600, putting you in the low sensitivity category. The medium range of 600 to 1200 eDPI spans sensitivities from 1.50 to 3.00, which is the entire upper half of the sensitivity range. To exceed 1200 eDPI at 400 DPI, you would need a sensitivity above 3.00, which falls outside the standard range.</p>
+  <p>This means 400 DPI naturally lends itself to lower eDPI settings. If you prefer a low or medium eDPI, 400 DPI gives you plenty of sensitivity range to work with. If you prefer high eDPI, you would be better served by <a href="/1600-dpi/">1600 DPI</a> or <a href="/3200-dpi/">3200 DPI</a>.</p>
+
+  <h2>400 DPI vs 800 DPI</h2>
+  <p>The choice between 400 and 800 DPI comes down to personal preference. A sensitivity of <a href={getPageUrl(400, 2.0)}>2.00 at 400 DPI</a> produces exactly the same in-game speed as <a href={getPageUrl(800, 1.0)}>1.00 at 800 DPI</a>. Both give you 800 eDPI. The gameplay experience is identical. The only differences are the Windows cursor speed and the specific sensitivity number you use in the CS2 settings menu.</p>
+
+  <h2>Other DPI Settings</h2>
+  <div class="sens-grid">
+    {DPI_VALUES.filter(d => d !== dpi).map(d => (
+      <a href={getHubUrl(d)}>View {d} DPI settings →</a>
+    ))}
+    <a href="/edpi-chart/">Full eDPI Chart →</a>
+  </div>
+</Base>

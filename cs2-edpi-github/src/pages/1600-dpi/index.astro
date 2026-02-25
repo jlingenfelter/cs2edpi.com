@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { SENS_VALUES, DPI_VALUES, calcEdpi, formatSens, getPageUrl, getHubUrl } from '../../lib/data';
+
+const dpi = 1600;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: '1600 DPI' },
+];
+---
+
+<Base
+  title="CS2 eDPI Calculator 1600 DPI – Sensitivity to eDPI Chart"
+  description="Calculate your CS2 eDPI at 1600 DPI. Full sensitivity chart from 0.40 to 3.00 with eDPI values, classifications, and direct links to every setting."
+  breadcrumbs={breadcrumbs}
+>
+  <h1>CS2 eDPI Calculator – 1600 DPI</h1>
+  <p>Calculate your eDPI at 1600 DPI using the calculator below. Browse the full sensitivity chart to find your exact setting and see how it compares to professional players.</p>
+
+  <Calculator defaultSens={0.50} defaultDpi={1600} />
+
+  <h2>1600 DPI Sensitivity Chart</h2>
+  <p>Every sensitivity from 0.40 to 3.00 at 1600 DPI with the resulting eDPI and classification:</p>
+
+  <div class="sens-grid">
+    {SENS_VALUES.map(s => (
+      <a href={getPageUrl(dpi, s)}>
+        {formatSens(s)} sens → {calcEdpi(s, dpi)}
+      </a>
+    ))}
+  </div>
+
+  <h2>Why 1600 DPI Is Growing in Popularity</h2>
+  <p>1600 DPI has gained significant traction among competitive CS2 players in recent years. As gaming mouse technology has improved, the old concern that higher DPI introduced unwanted smoothing or interpolation has largely disappeared. Modern sensors from manufacturers like PixArt and Razer handle 1600 DPI flawlessly, delivering clean and accurate tracking that matches or exceeds the quality at 400 and 800 DPI.</p>
+  <p>The primary advantage of 1600 DPI is that it provides a higher polling resolution. Your mouse reports more data points per inch of movement, which theoretically creates a smoother tracking experience. While the difference is subtle and may not be consciously noticeable, it contributes to the overall feel of mouse control. Many players who switch from 800 to 1600 DPI describe their mouse as feeling slightly more responsive.</p>
+  <p>At 1600 DPI, the in-game sensitivity values needed for competitive eDPI ranges are quite low. To achieve an eDPI of 800, you would use <a href={getPageUrl(1600, 0.50)}>0.50 sensitivity</a>. For 960 eDPI, you would use <a href={getPageUrl(1600, 0.60)}>0.60 sensitivity</a>. These low values give you extremely fine control over your sensitivity, as each 0.01 change in sensitivity represents a smaller change in eDPI compared to lower DPI settings.</p>
+
+  <h3>Typical 1600 DPI Sensitivities</h3>
+  <p>Competitive players at 1600 DPI typically use sensitivities between 0.40 and 0.75. The most popular range centres around <a href={getPageUrl(1600, 0.50)}>0.50 (800 eDPI)</a> to <a href={getPageUrl(1600, 0.65)}>0.65 (1040 eDPI)</a>. Some players push as low as <a href={getPageUrl(1600, 0.40)}>0.40 (640 eDPI)</a> for maximum precision, while entry fraggers might go up to <a href={getPageUrl(1600, 0.80)}>0.80 (1280 eDPI)</a>.</p>
+
+  <h2>eDPI Ranges at 1600 DPI</h2>
+  <p>At 1600 DPI, even modest sensitivity values produce significant eDPI numbers. A sensitivity of just 0.40 already gives you <a href={getPageUrl(1600, 0.40)}>640 eDPI</a>, which is in the medium range. To stay in the medium range up to 1200 eDPI, your sensitivity can go up to 0.75. Anything above 0.75 puts you into high eDPI territory.</p>
+  <p>This means 1600 DPI is poorly suited for players who want very low eDPI below 600. If you prefer an eDPI of 400 to 500, you would need a sensitivity of 0.25 to 0.31, which is below the standard range. In that case, <a href="/400-dpi/">400 DPI</a> or <a href="/800-dpi/">800 DPI</a> would serve you better.</p>
+
+  <h2>1600 DPI Desktop Experience</h2>
+  <p>One of the biggest practical benefits of 1600 DPI is a comfortable Windows experience. Your desktop cursor moves at a natural speed without needing to adjust Windows pointer settings. Browsing, working, and general computer use all feel smooth and responsive. When you launch CS2, your low in-game sensitivity keeps your eDPI in check while you enjoy a fast cursor outside the game.</p>
+
+  <h2>Other DPI Settings</h2>
+  <div class="sens-grid">
+    {DPI_VALUES.filter(d => d !== dpi).map(d => (
+      <a href={getHubUrl(d)}>View {d} DPI settings →</a>
+    ))}
+    <a href="/edpi-chart/">Full eDPI Chart →</a>
+  </div>
+</Base>

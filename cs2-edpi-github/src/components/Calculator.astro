@@ -1,0 +1,69 @@
+---
+interface Props {
+  defaultSens?: number;
+  defaultDpi?: number;
+}
+
+const { defaultSens = 1.0, defaultDpi = 800 } = Astro.props;
+---
+
+<div class="card" id="calculator">
+  <div class="calc-grid">
+    <div class="calc-field">
+      <label for="sens-input">Sensitivity</label>
+      <input type="number" id="sens-input" step="0.01" min="0.01" max="10" value={defaultSens.toFixed(2)} />
+    </div>
+    <div class="calc-field">
+      <label for="dpi-input">DPI</label>
+      <select id="dpi-input">
+        <option value="400" selected={defaultDpi === 400}>400</option>
+        <option value="800" selected={defaultDpi === 800}>800</option>
+        <option value="1600" selected={defaultDpi === 1600}>1600</option>
+        <option value="3200" selected={defaultDpi === 3200}>3200</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-box">
+    <div class="edpi-label">Your eDPI</div>
+    <div class="edpi-value" id="edpi-result">–</div>
+    <div class="classification" id="edpi-class">–</div>
+  </div>
+</div>
+
+<script define:vars={{ defaultSens, defaultDpi }}>
+  function calculate() {
+    const sens = parseFloat(document.getElementById('sens-input').value);
+    const dpi = parseInt(document.getElementById('dpi-input').value);
+    const resultEl = document.getElementById('edpi-result');
+    const classEl = document.getElementById('edpi-class');
+
+    if (isNaN(sens) || isNaN(dpi) || sens <= 0) {
+      resultEl.textContent = '–';
+      classEl.textContent = '–';
+      classEl.className = 'classification';
+      return;
+    }
+
+    const edpi = Math.round(sens * dpi);
+    resultEl.textContent = edpi.toLocaleString();
+
+    let label, cls;
+    if (edpi < 600) {
+      label = 'Low Sensitivity';
+      cls = 'class-low';
+    } else if (edpi <= 1200) {
+      label = 'Medium Sensitivity';
+      cls = 'class-medium';
+    } else {
+      label = 'High Sensitivity';
+      cls = 'class-high';
+    }
+
+    classEl.textContent = label;
+    classEl.className = 'classification ' + cls;
+  }
+
+  document.getElementById('sens-input').addEventListener('input', calculate);
+  document.getElementById('dpi-input').addEventListener('change', calculate);
+  calculate();
+</script>

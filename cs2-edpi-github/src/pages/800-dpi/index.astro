@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { SENS_VALUES, DPI_VALUES, calcEdpi, formatSens, getPageUrl, getHubUrl, classifyEdpi } from '../../lib/data';
+
+const dpi = 800;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: '800 DPI' },
+];
+---
+
+<Base
+  title="CS2 eDPI Calculator 800 DPI – Sensitivity to eDPI Chart"
+  description="Calculate your CS2 eDPI at 800 DPI. Full sensitivity chart from 0.40 to 3.00 with eDPI values, classifications, and direct links to every setting."
+  breadcrumbs={breadcrumbs}
+>
+  <h1>CS2 eDPI Calculator – 800 DPI</h1>
+  <p>Calculate your eDPI at 800 DPI using the calculator below. Browse the full sensitivity chart to find your exact setting and see how it compares to professional players.</p>
+
+  <Calculator defaultSens={1.0} defaultDpi={800} />
+
+  <h2>800 DPI Sensitivity Chart</h2>
+  <p>Every sensitivity from 0.40 to 3.00 at 800 DPI with the resulting eDPI and classification:</p>
+
+  <div class="sens-grid">
+    {SENS_VALUES.map(s => (
+      <a href={getPageUrl(dpi, s)}>
+        {formatSens(s)} sens → {calcEdpi(s, dpi)}
+      </a>
+    ))}
+  </div>
+
+  <h2>Why 800 DPI Is the Most Popular Setting</h2>
+  <p>800 DPI is the most commonly used hardware DPI among professional and competitive CS2 players. It has become the de facto standard for several reasons. Modern gaming mice are engineered to perform optimally at 800 DPI, providing clean and accurate tracking without the pixel skipping that can occur at very low DPI settings or the potential smoothing applied at very high DPI values.</p>
+  <p>At 800 DPI, the in-game sensitivity values that produce competitive eDPI ranges are intuitive and easy to work with. A sensitivity of <a href={getPageUrl(800, 1.0)}>1.00 gives exactly 800 eDPI</a>, making mental calculations simple. Sensitivities between 0.70 and 1.50 cover the entire competitive range from <a href={getPageUrl(800, 0.70)}>560 eDPI</a> to <a href={getPageUrl(800, 1.50)}>1200 eDPI</a>, which means most players never need to use awkward decimal values.</p>
+  <p>Another advantage of 800 DPI is Windows desktop usability. At 400 DPI, many players find their Windows cursor too slow for everyday tasks. At 1600 DPI, it can feel too fast. 800 DPI sits in a comfortable middle ground where both CS2 and desktop navigation feel natural without needing to change DPI between gaming and regular use.</p>
+
+  <h3>Typical 800 DPI Sensitivities</h3>
+  <p>At 800 DPI, professional players typically use sensitivities between 0.70 and 1.30. The most popular setting is around <a href={getPageUrl(800, 1.0)}>1.00 sensitivity (800 eDPI)</a>, followed closely by <a href={getPageUrl(800, 0.90)}>0.90 (720 eDPI)</a> and <a href={getPageUrl(800, 1.10)}>1.10 (880 eDPI)</a>. AWP players tend toward the lower end around <a href={getPageUrl(800, 0.75)}>0.75 (600 eDPI)</a>, while entry fraggers might push up to <a href={getPageUrl(800, 1.40)}>1.40 (1120 eDPI)</a>.</p>
+
+  <h2>eDPI Ranges at 800 DPI</h2>
+  <p>At 800 DPI, the sensitivity boundaries for each classification are clear. Sensitivities below 0.75 produce a low eDPI under 600, which is suited for precision-focused playstyles. Sensitivities from 0.75 to 1.50 produce medium eDPI between 600 and 1200, which is where the vast majority of competitive players sit. Sensitivities above 1.50 push you into high eDPI territory above 1200, which most players find too fast for consistent aim.</p>
+  <p>If you are new to CS2 and using 800 DPI, start with <a href={getPageUrl(800, 1.0)}>1.00 sensitivity</a>. This gives you an eDPI of 800, which is right in the middle of the pro range. From there, increase or decrease by 0.05 increments until your aim feels comfortable.</p>
+
+  <h2>How 800 DPI Compares to Other Settings</h2>
+  <p>An eDPI of 800 at 800 DPI (1.00 sens) is identical to an eDPI of 800 at <a href={getPageUrl(400, 2.0)}>400 DPI (2.00 sens)</a> or at <a href={getPageUrl(1600, 0.50)}>1600 DPI (0.50 sens)</a>. The in-game experience is the same. The only differences are in sensor behavior and Windows cursor speed. Choose whichever DPI feels most comfortable for your overall computer use.</p>
+
+  <h2>Other DPI Settings</h2>
+  <div class="sens-grid">
+    {DPI_VALUES.filter(d => d !== dpi).map(d => (
+      <a href={getHubUrl(d)}>View {d} DPI settings →</a>
+    ))}
+    <a href="/edpi-chart/">Full eDPI Chart →</a>
+  </div>
+</Base>

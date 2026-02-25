@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { DPI_VALUES, SENS_VALUES, calcEdpi, formatSens, getPageUrl, getHubUrl } from '../lib/data';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'eDPI Chart' },
+];
+---
+
+<Base
+  title="CS2 eDPI Chart – Low, Medium and High eDPI Explained"
+  description="Complete CS2 eDPI chart showing low, medium and high eDPI ranges. Understand sensitivity classifications and find the right eDPI for your playstyle."
+  breadcrumbs={breadcrumbs}
+>
+  <h1>CS2 eDPI Chart</h1>
+  <p>Use this CS2 eDPI chart to understand how different effective DPI values are classified and what they mean for your gameplay. The chart below breaks down eDPI into three categories based on the ranges used by professional players.</p>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>eDPI Range</th>
+          <th>Classification</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0 – 600</td>
+          <td><span class="classification class-low">Low</span></td>
+          <td>Precise aim, large mouse movements</td>
+        </tr>
+        <tr>
+          <td>600 – 1200</td>
+          <td><span class="classification class-medium">Medium</span></td>
+          <td>Balanced speed and precision</td>
+        </tr>
+        <tr>
+          <td>1200 – 2000+</td>
+          <td><span class="classification class-high">High</span></td>
+          <td>Fast reactions, less precision</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to Choose Your eDPI in CS2</h2>
+  <p>Choosing the right eDPI is one of the most personal decisions in CS2. There is no universally correct answer because the ideal eDPI depends on your physical setup, your playstyle, and the roles you play. However, there are clear guidelines that can help you narrow down your ideal range.</p>
+  <p>The first factor to consider is your mouse pad size. Low eDPI settings require large mouse pads because you need more physical space to make full turns. If your mouse pad is smaller than 40cm wide, an eDPI below 500 will likely feel restrictive. Medium eDPI settings in the 700 to 1000 range work well with standard-sized mouse pads of around 30 to 45cm. High eDPI settings above 1200 can work with any mouse pad size since the required movements are small.</p>
+  <p>The second factor is your grip style and arm position. Players who aim primarily with their arm tend to prefer lower eDPI because the large sweeping motions feel natural to them. Wrist aimers typically prefer higher eDPI since their range of motion is limited to wrist pivoting. Many players use a hybrid approach, using their arm for large movements and their wrist for fine adjustments, which aligns well with medium eDPI.</p>
+  <p>The third factor is your in-game role. Dedicated AWPers benefit from lower eDPI because precision is paramount when using a scoped weapon. Entry fraggers often favour slightly higher eDPI to clear angles quickly. Support players and site anchors tend to sit in the middle, using medium eDPI that allows for both precise crosshair placement and reasonable turn speed.</p>
+
+  <h2>Typical Professional eDPI Ranges</h2>
+  <p>Professional CS2 players overwhelmingly cluster in the medium eDPI range. Analysis of pro settings reveals that roughly 70 percent of professional players use an eDPI between 600 and 1100. The median sits around 850 to 880, with a slight skew toward the lower end.</p>
+  <p>Riflers tend to cluster between 700 and 1000 eDPI. This range provides enough precision for spray control and headshot accuracy while still allowing for reasonably quick 90 and 180 degree turns. Popular rifler settings include <a href={getPageUrl(800, 1.0)}>800 eDPI</a> (1.00 at 800 DPI) and <a href={getPageUrl(400, 2.0)}>800 eDPI</a> (2.00 at 400 DPI).</p>
+  <p>AWPers often use lower eDPI values between 500 and 800. The reduced speed helps with the precise flick shots that define elite AWP play. Settings like <a href={getPageUrl(400, 1.30)}>520 eDPI</a> and <a href={getPageUrl(800, 0.80)}>640 eDPI</a> are common among professional snipers.</p>
+  <p>A small number of pros use high eDPI above 1200, proving that elite aim is possible at any speed with enough practice. These players have typically used high sensitivity throughout their entire competitive career and have built muscle memory that works at those settings.</p>
+
+  <h2>Advantages of Low eDPI in CS2</h2>
+  <p>Playing at a low eDPI gives you the finest possible control over your crosshair. Every millimetre of mouse movement translates to a small, predictable in-game movement. This precision makes it easier to place your crosshair exactly on enemy heads, hold tight angles without drifting, and control recoil patterns during sustained spray.</p>
+  <p>Low eDPI also provides a larger margin for error. If your hand twitches or moves slightly while clicking, the resulting crosshair movement is minimal at low eDPI. At high eDPI, the same twitch could throw your aim off by several degrees. This stability is why low sensitivity is often recommended for players who are still developing their aim fundamentals.</p>
+  <p>The main drawback of low eDPI is mobility. Turning quickly requires lifting and repositioning your mouse, which takes time. In fast-paced situations where enemies appear from multiple directions, low eDPI players can feel sluggish. This is particularly noticeable in close-range duels and when playing aggressive positions.</p>
+  <p>If you want to try low eDPI, browse settings at <a href="/400-dpi/">400 DPI</a> where sensitivities between 1.00 and 1.50 give you an eDPI range of 400 to 600.</p>
+
+  <h2>Advantages of High eDPI in CS2</h2>
+  <p>High eDPI gives you speed. You can snap to targets across your screen with minimal physical movement, making your reactions feel instant. High eDPI excels in chaotic situations where multiple enemies appear from different angles because you can address each threat without large mouse movements.</p>
+  <p>High eDPI also demands less physical effort and desk space. If you have a small desk or prefer wrist aiming, high eDPI lets you play comfortably without needing a massive mouse pad. Some players find that reduced physical movement leads to less fatigue during long gaming sessions.</p>
+  <p>The trade-off is precision. At high eDPI, small hand movements create large crosshair movements, making it harder to hold tight angles and land consistent headshots at range. Spray control becomes more difficult because the sensitivity amplifies every micro-movement during recoil compensation. Players at <a href="/1600-dpi/">1600 DPI</a> and above need to compensate with very low in-game sensitivity to keep their eDPI manageable.</p>
+
+  <h2>eDPI Reference Tables</h2>
+  <p>Below are quick reference tables for each common DPI value showing the resulting eDPI at various sensitivity settings.</p>
+
+  {DPI_VALUES.map(dpi => (
+    <div class="link-section">
+      <h3>{dpi} DPI eDPI Values</h3>
+      <div class="sens-grid">
+        {[0.50, 0.75, 1.00, 1.25, 1.50, 2.00, 2.50, 3.00].map(s => {
+          const sensVal = SENS_VALUES.find(v => Math.abs(v - s) < 0.001);
+          return sensVal !== undefined ? (
+            <a href={getPageUrl(dpi, sensVal)}>{formatSens(sensVal)} sens → {calcEdpi(sensVal, dpi)}</a>
+          ) : null;
+        })}
+      </div>
+      <p><a href={getHubUrl(dpi)}>View all {dpi} DPI settings →</a></p>
+    </div>
+  ))}
+</Base>

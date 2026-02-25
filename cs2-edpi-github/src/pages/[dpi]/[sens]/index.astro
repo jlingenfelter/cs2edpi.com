@@ -1,0 +1,129 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { DPI_VALUES, SENS_VALUES, calcEdpi, classifyEdpi, classifyEdpiSlug, formatSens, sensToSlug, getPageUrl, getHubUrl, getNearbySens, dpiSlug } from '../../../lib/data';
+
+export function getStaticPaths() {
+  const paths: any[] = [];
+  for (const dpi of DPI_VALUES) {
+    for (const sens of SENS_VALUES) {
+      paths.push({
+        params: {
+          dpi: dpiSlug(dpi),
+          sens: `${sensToSlug(sens)}-sens`,
+        },
+        props: { dpi, sens },
+      });
+    }
+  }
+  return paths;
+}
+
+const { dpi, sens } = Astro.props;
+const edpi = calcEdpi(sens, dpi);
+const classification = classifyEdpi(edpi);
+const classSlug = classifyEdpiSlug(edpi);
+const sensStr = formatSens(sens);
+const nearbySens = getNearbySens(sens);
+const otherDpis = DPI_VALUES.filter(d => d !== dpi);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: `${dpi} DPI`, href: getHubUrl(dpi) },
+  { label: `${sensStr} Sens` },
+];
+
+// Dynamic content based on classification
+const speedDesc = classSlug === 'low' ? 'slow and precise' : classSlug === 'medium' ? 'balanced and versatile' : 'fast and reactive';
+const roleDesc = classSlug === 'low' ? 'AWPers and passive anchor players who prioritise precision over speed' : classSlug === 'medium' ? 'riflers, support players, and all-round competitors who need both precision and mobility' : 'entry fraggers and aggressive players who rely on speed and quick reactions';
+const adjustDesc = classSlug === 'low' ? 'If you find yourself unable to turn quickly enough in close-range fights, consider increasing your sensitivity by 0.05 to 0.10 increments. This small change can add meaningful mobility without sacrificing the precision that makes low eDPI effective.' : classSlug === 'medium' ? 'Medium eDPI gives you room to adjust in either direction. If you want more precision for AWP play, lower your sensitivity by 0.05. If you want faster turns for aggressive entry fragging, raise it by 0.05. Small increments are key to finding your sweet spot.' : 'If you struggle with precise headshot placement at long range, consider lowering your sensitivity by 0.05 to 0.10. High eDPI rewards players with exceptional mouse control, but even small reductions can improve accuracy without noticeably affecting your turn speed.';
+const padDesc = classSlug === 'low' ? 'At this low eDPI, you will need a large mouse pad of at least 45cm wide to avoid running out of space during intense firefights. Arm aiming is essential at this speed, and your entire forearm should rest comfortably on the desk.' : classSlug === 'medium' ? 'A standard gaming mouse pad of 35 to 45cm is ideal for this eDPI range. You will use a combination of arm and wrist aiming, with your arm handling large movements and your wrist providing fine adjustments.' : 'High eDPI does not require a large mouse pad since most movements are small wrist flicks. A standard mouse pad of 25 to 35cm is sufficient. Wrist aiming dominates at this speed, though some players still use small arm movements for larger turns.';
+---
+
+<Base
+  title={`CS2 eDPI Calculator – ${dpi} DPI ${sensStr} Sens (eDPI ${edpi})`}
+  description={`Calculate CS2 eDPI for ${dpi} DPI and ${sensStr} sensitivity. eDPI = ${edpi}. ${classification} sensitivity classification. Includes explanation and comparison.`}
+  breadcrumbs={breadcrumbs}
+>
+  <h1>CS2 eDPI: {dpi} DPI × {sensStr} Sensitivity = {edpi}</h1>
+
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-value">{sensStr}</div>
+      <div class="stat-label">Sensitivity</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">{dpi}</div>
+      <div class="stat-label">DPI</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">{edpi}</div>
+      <div class="stat-label">eDPI</div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center;margin-bottom:32px;">
+    <p style="margin-bottom:8px;font-size:14px;color:#6b7280;">Sensitivity Classification</p>
+    <span class={`classification class-${classSlug}`} style="font-size:18px;">{classification} Sensitivity</span>
+  </div>
+
+  <h2>What Does {edpi} eDPI Mean in CS2?</h2>
+  <p>An eDPI of {edpi} in CS2 is classified as {classification.toLowerCase()} sensitivity. This means your mouse movement feels {speedDesc}. You achieve this eDPI by using a sensitivity of {sensStr} combined with a mouse DPI of {dpi}. The calculation is simple: {sensStr} × {dpi} = {edpi} eDPI.</p>
+  <p>At {edpi} eDPI, your crosshair movement is calibrated for {roleDesc}. This eDPI places you within the range commonly used by competitive players who favour a {classification.toLowerCase()} sensitivity playstyle. Understanding where your eDPI falls on the spectrum helps you make informed decisions about whether to adjust your settings or commit to your current configuration.</p>
+
+  <h2>How Fast Is {edpi} eDPI?</h2>
+  {classSlug === 'low' ? (
+    <p>At {edpi} eDPI, your mouse moves relatively slowly across the screen. A full 360-degree turn requires a significant amount of mouse movement, typically around 40 to 60 centimetres or more depending on the exact value. This slow speed is the trade-off for the exceptional crosshair precision that low eDPI provides. Every small mouse movement translates to a tiny, controlled in-game adjustment, which is exactly what precision-focused players want.</p>
+  ) : classSlug === 'medium' ? (
+    <p>At {edpi} eDPI, your mouse moves at a moderate speed that most players find comfortable and natural. A full 360-degree turn requires roughly 25 to 40 centimetres of mouse movement, which is achievable with a standard mouse pad. This balanced speed allows you to make precise crosshair adjustments while still being able to turn quickly enough to respond to threats from different angles.</p>
+  ) : (
+    <p>At {edpi} eDPI, your mouse moves quickly across the screen. A full 360-degree turn requires relatively little physical movement, typically under 25 centimetres. This speed gives you the ability to snap to targets rapidly and react to threats from any direction with minimal effort. The trade-off is that precise micro-adjustments become more difficult because small hand movements create large crosshair movements.</p>
+  )}
+
+  <h2>Who Should Use {edpi} eDPI?</h2>
+  <p>An eDPI of {edpi} is best suited for {roleDesc}. If this eDPI feels natural to you and your aim is consistent, there is no reason to change. The most important factor in CS2 aim is comfort and consistency, not hitting a specific number. Many professional players use eDPI values close to {edpi} and perform at the highest level.</p>
+  <p>{padDesc}</p>
+
+  <h2>How to Adjust From {edpi} eDPI</h2>
+  <p>{adjustDesc}</p>
+  <p>Remember that any sensitivity change requires an adjustment period. Give yourself at least a week of consistent play before deciding whether a new setting is better or worse. Your muscle memory needs time to adapt to the new speed, and initial discomfort is normal and expected.</p>
+
+  <h2>Same eDPI at Other DPI Values</h2>
+  <p>You can achieve a similar eDPI at different hardware DPI settings by adjusting your in-game sensitivity. Here are equivalent settings at other common DPI values:</p>
+  <div class="sens-grid">
+    {otherDpis.map(otherDpi => {
+      const equivSens = Math.round((edpi / otherDpi) * 100) / 100;
+      const equivSensFormatted = equivSens.toFixed(2);
+      const equivEdpi = Math.round(equivSens * otherDpi);
+      const matchingSens = SENS_VALUES.find(s => Math.abs(s - equivSens) < 0.001);
+      return matchingSens ? (
+        <a href={getPageUrl(otherDpi, matchingSens)}>{otherDpi} DPI × {equivSensFormatted} = {equivEdpi} eDPI</a>
+      ) : (
+        <span class="card" style="text-align:center;padding:10px 14px;font-size:14px;">{otherDpi} DPI × {equivSensFormatted} ≈ {equivEdpi} eDPI</span>
+      );
+    })}
+  </div>
+
+  {nearbySens.length > 0 && (
+    <>
+      <h2>Nearby Sensitivity Settings at {dpi} DPI</h2>
+      <p>Explore sensitivities close to {sensStr} at {dpi} DPI to find your optimal setting:</p>
+      <div class="sens-grid">
+        {nearbySens.map(s => (
+          <a href={getPageUrl(dpi, s)}>{formatSens(s)} sens → {calcEdpi(s, dpi)} eDPI</a>
+        ))}
+      </div>
+    </>
+  )}
+
+  <div class="link-section">
+    <h3>Browse More Settings</h3>
+    <div class="sens-grid">
+      <a href={getHubUrl(dpi)}>All {dpi} DPI settings →</a>
+      {otherDpis.map(d => (
+        <a href={getHubUrl(d)}>All {d} DPI settings →</a>
+      ))}
+      <a href="/edpi-chart/">eDPI Chart →</a>
+      <a href="/">eDPI Calculator →</a>
+    </div>
+  </div>
+</Base>

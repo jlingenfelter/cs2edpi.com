@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+import { SENS_VALUES, DPI_VALUES, calcEdpi, formatSens, getPageUrl, getHubUrl } from '../../lib/data';
+
+const dpi = 3200;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: '3200 DPI' },
+];
+---
+
+<Base
+  title="CS2 eDPI Calculator 3200 DPI – Sensitivity to eDPI Chart"
+  description="Calculate your CS2 eDPI at 3200 DPI. Full sensitivity chart from 0.40 to 3.00 with eDPI values, classifications, and direct links to every setting."
+  breadcrumbs={breadcrumbs}
+>
+  <h1>CS2 eDPI Calculator – 3200 DPI</h1>
+  <p>Calculate your eDPI at 3200 DPI using the calculator below. Browse the full sensitivity chart to find your exact setting and see how it compares to professional players.</p>
+
+  <Calculator defaultSens={0.40} defaultDpi={3200} />
+
+  <h2>3200 DPI Sensitivity Chart</h2>
+  <p>Every sensitivity from 0.40 to 3.00 at 3200 DPI with the resulting eDPI and classification:</p>
+
+  <div class="sens-grid">
+    {SENS_VALUES.map(s => (
+      <a href={getPageUrl(dpi, s)}>
+        {formatSens(s)} sens → {calcEdpi(s, dpi)}
+      </a>
+    ))}
+  </div>
+
+  <h2>Using 3200 DPI in CS2</h2>
+  <p>3200 DPI is the highest common DPI setting used by competitive CS2 players. While it remains less popular than 800 or 400 DPI, a growing number of players are adopting 3200 DPI as mouse sensor technology continues to improve. At this DPI level, your mouse sensor captures an extremely high number of data points per inch, resulting in the smoothest possible tracking signal.</p>
+  <p>The challenge with 3200 DPI is that the in-game sensitivity values required for competitive eDPI ranges are very low. To achieve an eDPI of 800, you need a sensitivity of just <a href={getPageUrl(3200, 0.40)}>0.25</a> — but since CS2 sensitivities at standard increments start at 0.40, the lowest eDPI you can reach with standard settings is <a href={getPageUrl(3200, 0.40)}>1280</a>. This puts you firmly in the high eDPI category even at the lowest standard sensitivity.</p>
+  <p>For this reason, 3200 DPI is best suited for players who are comfortable with higher eDPI values or who use custom sensitivity values below the standard 0.40 minimum. Some players use console commands to set precise decimal sensitivities that bring their eDPI into the medium range at 3200 DPI.</p>
+
+  <h3>Typical 3200 DPI Sensitivities</h3>
+  <p>Players who use 3200 DPI with standard sensitivity values tend to play at settings between <a href={getPageUrl(3200, 0.40)}>0.40 (1280 eDPI)</a> and <a href={getPageUrl(3200, 0.60)}>0.60 (1920 eDPI)</a>. These are high eDPI settings that demand excellent mouse control. Players like <a href={getPageUrl(3200, 0.45)}>0.45 sens (1440 eDPI)</a> and <a href={getPageUrl(3200, 0.50)}>0.50 sens (1600 eDPI)</a> are typical for 3200 DPI users who have built their muscle memory around faster settings.</p>
+
+  <h2>eDPI Ranges at 3200 DPI</h2>
+  <p>At 3200 DPI, the eDPI values scale quickly. Even the lowest standard sensitivity of 0.40 produces 1280 eDPI, which is already in the high range. A sensitivity of 1.00 gives 3200 eDPI, which is extremely fast by any standard. The full sensitivity range of 0.40 to 3.00 produces eDPI values from 1280 to 9600.</p>
+  <p>This means 3200 DPI is not ideal for players who want low or medium eDPI using standard sensitivity increments. If you prefer an eDPI below 1200, consider switching to <a href="/800-dpi/">800 DPI</a> or <a href="/1600-dpi/">1600 DPI</a> where you can achieve those ranges comfortably.</p>
+
+  <h2>Who Should Use 3200 DPI</h2>
+  <p>3200 DPI makes the most sense for players who use their computer at high DPI for productivity work such as graphic design, video editing, or multi-monitor setups, and who do not want to switch DPI when launching CS2. It is also used by players who specifically prefer high eDPI playstyles and have developed their aim around fast mouse speeds. Additionally, some mice have their native or optimal sensor DPI at 3200, and using the native DPI can theoretically provide the cleanest tracking signal.</p>
+
+  <h2>Other DPI Settings</h2>
+  <div class="sens-grid">
+    {DPI_VALUES.filter(d => d !== dpi).map(d => (
+      <a href={getHubUrl(d)}>View {d} DPI settings →</a>
+    ))}
+    <a href="/edpi-chart/">Full eDPI Chart →</a>
+  </div>
+</Base>

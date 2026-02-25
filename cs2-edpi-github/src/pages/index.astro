@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+import { DPI_VALUES, SENS_VALUES, calcEdpi, formatSens, getPageUrl, getHubUrl } from '../lib/data';
+---
+
+<Base
+  title="CS2 eDPI Calculator – Calculate eDPI Instantly"
+  description="Free CS2 eDPI calculator. Calculate your effective DPI using sensitivity and mouse DPI. Includes eDPI chart and pro ranges."
+>
+  <h1>CS2 eDPI Calculator</h1>
+  <p>Calculate your effective DPI in Counter-Strike 2 instantly. Enter your sensitivity and mouse DPI below to find your eDPI, sensitivity classification, and how your settings compare to professional players.</p>
+
+  <Calculator defaultSens={1.0} defaultDpi={800} />
+
+  <h2>What Is eDPI in CS2?</h2>
+  <p>eDPI stands for effective dots per inch. It is the single number that represents your true mouse speed in CS2 by combining your in-game sensitivity with your hardware DPI. The formula is straightforward: eDPI equals your sensitivity multiplied by your DPI. For example, a player using <a href={getPageUrl(800, 1.0)}>1.00 sensitivity at 800 DPI</a> has an eDPI of 800. A player using <a href={getPageUrl(400, 2.0)}>2.00 sensitivity at 400 DPI</a> also has an eDPI of 800. Both players experience the exact same cursor speed in game despite having completely different settings.</p>
+  <p>This is why eDPI matters so much in CS2. Two players can have wildly different sensitivity and DPI numbers but play at the same effective speed. Without understanding eDPI, comparing sensitivity settings between players is meaningless. A sensitivity of 2.0 means something completely different at <a href="/400-dpi/">400 DPI</a> than it does at <a href="/1600-dpi/">1600 DPI</a>. The CS2 eDPI calculator above solves this problem by giving you one unified number to work with.</p>
+
+  <h2>Why eDPI Matters in Counter-Strike 2</h2>
+  <p>Your eDPI is the foundation of your aiming ability in CS2. It determines how far you need to move your mouse to complete a 360-degree turn, how precisely you can make micro-adjustments during firefights, and how quickly you can flick to targets that appear in your peripheral vision. Getting your eDPI right is one of the most impactful changes you can make to improve your gameplay.</p>
+  <p>Professional CS2 players obsess over their eDPI because even small changes affect muscle memory. Once you develop aim at a specific eDPI, changing it by even 50 points can feel dramatically different. This is why most pros stick to a narrow eDPI range and rarely make large adjustments. The consistency that comes from a stable eDPI is what allows elite players to hit shots that look impossible to casual viewers.</p>
+  <p>If you are serious about improving your aim in CS2, the first step is calculating your current eDPI and understanding where it falls on the spectrum. Use the <a href="/edpi-chart/">eDPI chart</a> to see the full classification breakdown.</p>
+
+  <h2>How to Calculate eDPI in CS2</h2>
+  <p>The eDPI formula is simple multiplication. Take your CS2 in-game sensitivity and multiply it by your mouse DPI. That gives you your eDPI. You can find your in-game sensitivity in the CS2 settings menu under the Game tab. Your mouse DPI is set through your mouse software or hardware buttons.</p>
+  <p>For example, if your sensitivity is 1.20 and your mouse runs at 800 DPI, your eDPI is <a href={getPageUrl(800, 1.20)}>960</a>. If you use 0.80 sensitivity at 1600 DPI, your eDPI is <a href={getPageUrl(1600, 0.80)}>1280</a>. The calculator at the top of this page does this math instantly for any combination of sensitivity and DPI values.</p>
+  <p>It is worth noting that CS2 does not have mouse acceleration enabled by default, which means the eDPI calculation is linear and reliable. As long as you have raw input enabled and mouse acceleration turned off, your eDPI will accurately represent your true mouse speed at all times.</p>
+
+  <h2>What Is a Good eDPI for CS2?</h2>
+  <p>The majority of professional CS2 players use an eDPI between 600 and 1200. This medium sensitivity range offers the best balance between precision aiming and the ability to make quick turns when needed. Within this range, the sweet spot for most players tends to fall between 700 and 1000 eDPI.</p>
+  <p>An eDPI below 600 is considered low sensitivity. Players at this level need large mouse pads and make sweeping arm movements to turn. The advantage is exceptional precision for holding angles and hitting headshots at long range. Many AWPers and anchor players prefer low eDPI settings like <a href={getPageUrl(400, 1.0)}>400 eDPI</a> or <a href={getPageUrl(800, 0.60)}>480 eDPI</a>.</p>
+  <p>An eDPI above 1200 is considered high sensitivity. Players at this level can turn quickly with minimal mouse movement, which is useful for aggressive entry fraggers who need to clear multiple angles rapidly. However, high eDPI makes precise aiming more difficult. Settings like <a href={getPageUrl(800, 2.0)}>1600 eDPI</a> or <a href={getPageUrl(1600, 1.20)}>1920 eDPI</a> fall into this range.</p>
+  <p>There is no single perfect eDPI for everyone. Your ideal setting depends on your playstyle, role, mouse pad size, and personal comfort. The best approach is to start in the medium range around 800 eDPI and adjust from there based on how your aim feels.</p>
+
+  <h3>Average eDPI in CS2</h3>
+  <p>The average eDPI among professional CS2 players is approximately 850 to 900. This number has trended slightly downward over the years as players have adopted larger mouse pads and arm-aiming techniques. The most common DPI setting among pros is <a href="/800-dpi/">800 DPI</a>, followed by <a href="/400-dpi/">400 DPI</a>. At 800 DPI, the average professional sensitivity is around 1.0 to 1.10, which gives an eDPI of 800 to 880.</p>
+
+  <h2>Low Sensitivity vs High Sensitivity in CS2</h2>
+  <p>The debate between low and high sensitivity has existed since the earliest days of competitive Counter-Strike. Both approaches have genuine advantages and trade-offs that affect different aspects of gameplay.</p>
+
+  <h3>Advantages of Low eDPI</h3>
+  <p>Low sensitivity gives you finer control over your crosshair placement. Small hand movements translate to small in-game movements, which makes it easier to land precise headshots. Low eDPI is particularly strong for holding angles, where you need to make tiny adjustments to keep your crosshair exactly on a specific spot. Most professional AWPers use low eDPI because the precision it provides is essential for hitting one-shot kills consistently.</p>
+
+  <h3>Advantages of High eDPI</h3>
+  <p>High sensitivity lets you react faster to threats from unexpected angles. You can complete a 180-degree turn with a small wrist flick, which matters in close-range fights and when enemies appear behind you. Entry fraggers sometimes prefer higher eDPI because they need to clear multiple angles quickly when pushing into sites. High eDPI also requires less desk space, which can be a practical consideration.</p>
+
+  <h2>How Professional Players Set Their Sensitivity</h2>
+  <p>Most professional CS2 players find their ideal eDPI through a process of gradual refinement. They start with a setting in the commonly recommended range of 700 to 1000 eDPI and then make small adjustments over weeks or months until their aim feels natural. The key principle is that changes should be small and given time to settle before making further adjustments.</p>
+  <p>Pros typically match their DPI to their mouse sensor's native DPI for the cleanest signal. Many gaming mice are designed to perform optimally at 800 or 400 DPI, which is why these values dominate the professional scene. From there, the in-game sensitivity is adjusted to achieve the desired eDPI.</p>
+
+  <h2>How DPI Affects Your Aim in CS2</h2>
+  <p>Your mouse DPI determines how many pixels your cursor moves for each inch of physical mouse movement. A higher DPI means the sensor reports more data points to your computer, which theoretically provides a smoother signal. However, in practice, the difference between <a href="/400-dpi/">400 DPI</a> and <a href="/800-dpi/">800 DPI</a> is minimal for most players.</p>
+  <p>What matters is that your DPI and sensitivity combine to give you the right eDPI. You can achieve an eDPI of 800 by using 2.00 sensitivity at 400 DPI or 1.00 sensitivity at 800 DPI. Both produce the same in-game speed. The choice between DPI values mostly comes down to personal preference and whether you want your Windows cursor to move at a comfortable speed outside of CS2.</p>
+  <p>Higher DPI settings like <a href="/1600-dpi/">1600 DPI</a> and <a href="/3200-dpi/">3200 DPI</a> are becoming more popular because modern mouse sensors handle them well and they provide slightly smoother tracking. If you use a high DPI, you simply lower your in-game sensitivity to compensate and maintain the same eDPI.</p>
+
+  <h2>Why Sensitivity Alone Is Misleading</h2>
+  <p>If someone tells you they play CS2 at 1.50 sensitivity, that information alone tells you nothing about how fast their mouse actually moves. At 400 DPI, a sensitivity of 1.50 gives an eDPI of <a href={getPageUrl(400, 1.50)}>600</a>, which is on the low end of the spectrum. At 1600 DPI, the same sensitivity of 1.50 gives an eDPI of <a href={getPageUrl(1600, 1.50)}>2400</a>, which is extremely high. These are completely different playing experiences despite the identical sensitivity number.</p>
+  <p>This is precisely why eDPI exists as a metric. It normalises sensitivity across all DPI values into one comparable number. When you share your eDPI with other players, they know exactly how fast your mouse moves regardless of what DPI either of you uses. Always communicate your settings as eDPI when discussing sensitivity with other players.</p>
+
+  <h2>Popular eDPI Settings</h2>
+  <p>Browse specific eDPI calculations for every common DPI and sensitivity combination:</p>
+
+  <h3>Popular at 800 DPI</h3>
+  <div class="sens-grid">
+    {[0.80, 0.90, 1.00, 1.10, 1.20, 1.30, 1.50, 2.00].map(s => (
+      <a href={getPageUrl(800, s)}>{formatSens(s)} sens → {calcEdpi(s, 800)} eDPI</a>
+    ))}
+  </div>
+
+  <h3>Popular at 400 DPI</h3>
+  <div class="sens-grid">
+    {[1.50, 1.80, 2.00, 2.20, 2.50, 2.80, 3.00].map(s => (
+      <a href={getPageUrl(400, s)}>{formatSens(s)} sens → {calcEdpi(s, 400)} eDPI</a>
+    ))}
+  </div>
+
+  <h3>Popular at 1600 DPI</h3>
+  <div class="sens-grid">
+    {[0.40, 0.50, 0.55, 0.60, 0.70, 0.80].map(s => (
+      <a href={getPageUrl(1600, s)}>{formatSens(s)} sens → {calcEdpi(s, 1600)} eDPI</a>
+    ))}
+  </div>
+
+  <h3>Browse by DPI</h3>
+  <div class="sens-grid">
+    {DPI_VALUES.map(dpi => (
+      <a href={getHubUrl(dpi)}>All {dpi} DPI settings →</a>
+    ))}
+  </div>
+</Base>
